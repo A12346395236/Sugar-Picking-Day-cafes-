@@ -6,6 +6,7 @@
     <title>拾糖日和</title>
     <link rel="stylesheet" href="css/style.css">
     <script defer src="interactions.js"></script>
+    <script defer src="store.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#content">跳至主要內容</a>
@@ -526,7 +527,9 @@
             </svg>
             <div class="store-layout">
                 <h2 id="store-title" data-reveal class="brand-heading"><span lang="en">VISIT US</span>店鋪資訊</h2>
-                <svg class="storefront" data-reveal viewBox="0 0 480 354" aria-hidden="true" fill="var(--milk)" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <div class="storefront-scene">
+                    <button class="storefront-action" type="button" aria-label="打開店門，歡迎光臨拾糖日和" data-reveal disabled>
+                        <svg class="storefront" viewBox="0 0 480 354" aria-hidden="true" fill="var(--milk)" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
                     <!-- 招牌與店面 -->
                     <path d="M80 94H400V301H80Z"/>
                     <rect x="73" y="297" width="334" height="14" rx="4" fill="var(--butter)"/>
@@ -535,7 +538,7 @@
                     <path d="M123 57Q124 67 134 68Q124 70 123 80Q121 70 112 68Q121 67 123 57ZM357 57Q358 67 368 68Q358 70 357 80Q355 70 346 68Q355 67 357 57Z" fill="var(--butter)" stroke-width="2.5"/>
 
                     <!-- 甜點櫥窗 -->
-                    <rect x="107" y="168" width="147" height="95" rx="9" fill="var(--sky)"/>
+                    <rect class="shop-window" x="107" y="168" width="147" height="95" rx="9" fill="var(--sky)"/>
                     <path d="M128 168V184M216 168V184M141 197v4m62-4v4" fill="none"/>
                     <path d="M114 195q14-30 28 0ZM202 195q14-30 28 0Z" fill="var(--butter)"/>
                     <path d="M157 198l17-17m-10 22 9-9" stroke="var(--milk)" stroke-width="6"/>
@@ -550,6 +553,8 @@
                     <rect x="101" y="260" width="159" height="10" rx="4"/>
 
                     <!-- 玻璃門與心形吊牌 -->
+<path class="shop-recess" d="M277 297V181q0-15 14-15h69q13 0 13 15V297Z" fill="var(--butter)"/>
+<g class="shop-door">
                     <path d="M277 297V181q0-15 14-15h69q13 0 13 15V297Z" fill="var(--butter)"/>
                     <rect x="289" y="179" width="72" height="83" rx="6" fill="var(--sky)"/>
                     <path d="M301 198l9-9m-6 18 16-16" stroke="var(--milk)" stroke-width="5"/>
@@ -561,11 +566,14 @@
                     <path d="M298 278h54"/>
                     <circle cx="290" cy="251" r="5"/>
 
+</g>
                     <!-- 粉白相間的波浪遮雨棚 -->
+<g class="shop-awning">
                     <path d="M80 94H400L420 137Q402 166 384 137Q366 166 348 137Q330 166 312 137Q294 166 276 137Q258 166 240 137Q222 166 204 137Q186 166 168 137Q150 166 132 137Q114 166 96 137Q78 166 60 137Z"/>
                     <path d="M80 94H112L96 137Q78 166 60 137ZM144 94H176L168 137Q150 166 132 137ZM208 94H240V137Q222 166 204 137ZM272 94H304L312 137Q294 166 276 137ZM336 94H368L384 137Q366 166 348 137Z" fill="var(--strawberry)"/>
                     <path d="M60 137H420" stroke-width="2.5"/>
 
+</g>
                     <!-- 店外的盆栽和小立牌 -->
                     <path d="M30 312H452M102 327h81m10 0h13m74 3h29m13 0h52" fill="none"/>
                     <path d="M66 272C44 271 28 248 42 237Q36 222 53 217C50 184 91 178 92 211Q113 213 105 235C122 258 102 274 66 272Z" fill="var(--butter)"/>
@@ -577,7 +585,16 @@
                     <path d="M375 299h32m-28-8 4-13h23l-3 13Zm5-14c-3-15 23-15 21 0Z" fill="var(--strawberry)" stroke-width="2.7"/>
                     <path d="M396 264l2-5"/>
                     <path d="M38 160v24m-12-12h24m389 3v16m-8-8h16m-21-96 10-16m0 31 18-5m-398 2-16-8" fill="none"/>
+                <text class="shop-welcome" x="325" y="343" lang="en">Welcome!</text>
+                    <g class="shop-hearts" fill="var(--strawberry)" stroke-width="2">
+                        <path d="M320 289C306 279 310 268 319 274C326 262 339 277 320 289Z"/>
+                        <path d="M350 267C338 257 344 249 351 254C358 244 368 258 350 267Z"/>
+                        <path d="M297 266C286 258 290 248 297 254C305 244 314 259 297 266Z"/>
+                    </g>
                 </svg>
+                    </button>
+                    <span class="shop-feedback" role="status" aria-live="polite"></span>
+                </div>
                 <dl class="store-details">
                     <div>
                         <dt>
@@ -633,6 +650,25 @@
                         <dd>捷運忠孝復興站3號出口，<span class="walk-time">步行約8分鐘。</span></dd>
                     </div>
                 </dl>
+                <p class="store-status" role="status" aria-live="polite" aria-atomic="true">
+                    <strong>營業時間</strong>
+                    <span class="status-detail">11:00－20:00，週一公休。</span>
+                </p>
+            </div>
+            <div class="store-visit" aria-labelledby="store-visit-title">
+                <div class="store-visit-head">
+                    <div>
+                        <h3 id="store-visit-title">找到日常裡的一點甜</h3>
+                        <p>台北市大安區和平東路18號</p>
+                    </div>
+                    <div class="store-directions">
+                        <a class="button store-navigate" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%92%8C%E5%B9%B3%E6%9D%B1%E8%B7%AF18%E8%99%9F" target="_blank" rel="noopener noreferrer" aria-label="開始導航，在新分頁開啟 Google Maps">開始導航 <span aria-hidden="true">↗</span></a>
+                        <a class="button store-call" href="tel:+886212345678">撥打電話 <span aria-hidden="true">♡</span></a>
+                    </div>
+                </div>
+                <div class="store-map-frame">
+                    <iframe class="store-map" title="拾糖日和店鋪地圖，台北市大安區和平東路18號" src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%92%8C%E5%B9%B3%E6%9D%B1%E8%B7%AF18%E8%99%9F&amp;output=embed" width="1040" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
             </div>
         </section>
     </main>
@@ -728,5 +764,17 @@
             <p class="event-note" id="event-note">活動資訊以公告為準，其餘內容待補。</p>
         </div>
     </dialog>
+    <!-- 臨時休假以台灣日期填入，格式為 {"start":"YYYY-MM-DD","end":"YYYY-MM-DD","reason":"原因"}，結束日期可省略。 -->
+    <script type="application/json" id="store-settings">{
+    "timeZone": "Asia/Taipei",
+    "hours": {
+        "open": "11:00",
+        "close": "20:00"
+    },
+    "closedWeekdays": [
+        1
+    ],
+    "temporaryClosures": []
+}</script>
 </body>
 </html>

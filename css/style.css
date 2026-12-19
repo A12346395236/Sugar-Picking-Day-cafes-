@@ -2459,3 +2459,105 @@ html:has(.event-dialog[open].reserve-gutter) { scrollbar-gutter: stable; }
 @keyframes event-sketch { 25% { rotate: -7deg; } 60% { rotate: 6deg; } 85% { rotate: -2deg; } }
 @keyframes event-sheet-in { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0 0; } }
 @keyframes event-sheet-out { to { opacity: 0; translate: 0 .75rem; } }
+
+/* 第六階段，店鋪插畫與到店資訊。 */
+.store .storefront-scene { grid-area: shop; align-self: center; min-width: 0; }
+.store .storefront-action {
+    display: block; position: relative; width: 100%; padding: 0; border: 0;
+    border-radius: var(--radius-photo); background: transparent; color: inherit;
+    font: inherit; touch-action: manipulation;
+}
+.store .storefront-action:enabled { cursor: pointer; }
+.store .storefront-action .storefront { display: block; }
+.store .shop-recess, .store .shop-hearts path, .store .shop-welcome { opacity: 0; }
+.store .shop-welcome {
+    fill: var(--cocoa); stroke: none; text-anchor: middle;
+    font: italic 27px "Segoe Print", "Bradley Hand", cursive;
+}
+.store .shop-feedback {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.store .store-status {
+    grid-column: 1 / -1; margin: 0; padding: 1rem 1.25rem;
+    border-block: 1px solid rgb(72 67 66 / 22%); text-align: left;
+}
+.store .store-status strong {
+    display: inline-flex; align-items: center; gap: .55rem; padding: .25rem .7rem;
+    border-radius: var(--radius-pill); background: var(--milk); font-size: 1rem;
+}
+.store .store-status strong::before {
+    content: ""; width: .55rem; height: .55rem; flex: none; border-radius: 50%; background: var(--cocoa);
+}
+.store .store-status[data-state="open"] strong { background: var(--butter); }
+.store .store-status[data-state="open"] strong::before { background: var(--klein); }
+.store .store-status[data-state="holiday"] strong { background: var(--strawberry); }
+.store .status-detail { display: block; margin-top: .4rem; font-size: var(--text-small); }
+.store .store-visit {
+    width: min(90%, 65rem); margin: 0 auto; padding-bottom: var(--section-gap);
+}
+.store .store-visit-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 1rem; margin-bottom: 1.25rem;
+}
+.store .store-visit h3 { font-size: var(--text-subhead); }
+.store .store-visit p { font-size: var(--text-small); margin-top: .3rem; }
+.store .store-directions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.store .store-directions .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .7rem 1.2rem; border: 1px solid var(--cocoa);
+    background: transparent; color: var(--cocoa); text-decoration: none;
+}
+.store .store-directions .store-navigate { background: var(--butter); border-color: transparent; }
+.store .store-directions .button:hover { background: var(--milk); }
+.store .store-directions .button:active { background: var(--strawberry); }
+.store .store-map-frame {
+    width: 100%; overflow: hidden; border-radius: var(--radius-photo);
+    border: 1px solid rgb(72 67 66 / 18%); background: var(--milk);
+}
+.store .store-map {
+    display: block; width: 100%; height: clamp(17rem, 36vw, 25rem); border: 0;
+}
+@media (max-width: 36rem) {
+    .store .store-directions { width: 100%; }
+    .store .store-directions .button { flex: 1 1 8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .store .storefront-action.is-playing { --shop-duration: 3.8s; }
+    .store .is-playing .shop-door {
+        transform-origin: 277px 232px; animation: shop-door-open var(--shop-duration) ease-in-out;
+    }
+    .store .is-playing .shop-window { animation: shop-window-light var(--shop-duration) ease-in-out; }
+    .store .is-playing .shop-recess { animation: shop-recess-light var(--shop-duration) ease-in-out; }
+    .store .is-playing .shop-awning { transform-origin: 240px 94px; animation: shop-awning-sway 1250ms 350ms ease-in-out; }
+    .store .is-playing .shop-welcome { animation: shop-welcome-in 2200ms 1s ease-out both; }
+    .store .is-playing .shop-hearts path {
+        transform-box: fill-box; transform-origin: center;
+        animation: shop-heart-rise 1400ms 1.1s ease-out both;
+    }
+    .store .is-playing .shop-hearts path:nth-child(2) { animation-delay: 1.35s; }
+    .store .is-playing .shop-hearts path:nth-child(3) { animation-delay: 1.6s; }
+}
+@keyframes shop-door-open {
+    0%, 8%, 100% { transform: perspective(700px) rotateY(0deg); }
+    39%, 73% { transform: perspective(700px) rotateY(-66deg); }
+}
+@keyframes shop-window-light {
+    12%, 84% { fill: var(--butter); }
+}
+@keyframes shop-recess-light { 12%, 84% { opacity: 1; } }
+@keyframes shop-awning-sway {
+    25% { transform: rotate(1.4deg); } 58% { transform: rotate(-1deg); } 82% { transform: rotate(.4deg); }
+}
+@keyframes shop-welcome-in {
+    0%, 100% { opacity: 0; transform: translateY(5px); }
+    18%, 82% { opacity: 1; transform: translateY(0); }
+}
+@keyframes shop-heart-rise {
+    0% { opacity: 0; transform: translateY(6px) scale(.6); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(4px, -35px) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .store .is-playing .shop-window { fill: var(--butter); }
+    .store .is-playing .shop-welcome, .store .is-playing .shop-hearts path { opacity: 1; }
+}
