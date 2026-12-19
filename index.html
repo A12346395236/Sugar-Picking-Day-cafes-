@@ -5,138 +5,728 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>拾糖日和</title>
     <link rel="stylesheet" href="css/style.css">
+    <script defer src="interactions.js"></script>
 </head>
-<body>
+<body id="top">
+    <a class="skip-link" href="#content">跳至主要內容</a>
+    <div class="reading-progress" aria-hidden="true"></div>
     <!-- 主視覺導覽頁 -->
     <header class="hero">
-        <h1>拾糖日和<span>SUGAR DAY</span></h1>
-
-        <div class="header_mobile">
-            <img class="img_left" src="images/mobile_left.png" alt="蛋糕圖1">
-            <img class="img_center" src="images/mobile_center.png" alt="蛋糕圖2">
-            <img class="img_right" src="images/mobile_right.png" alt="蛋糕圖3">
+        <div class="nav-shade" aria-hidden="true" hidden></div>
+        <div class="hero-bar">
+            <div class="hero-logo">
+                <svg viewBox="0 0 52 48" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="var(--milk)">
+                    <path d="M5 23 33 12Q44 13 47 21L46 39Q27 47 5 39Z"/>
+                    <path d="M5 29Q27 35 46 28V34Q26 40 5 34Z" fill="var(--butter)"/>
+                    <path d="M5 23Q6 17 12 19Q14 14 20 16Q22 11 27 13C34 7 47 14 47 21Q43 27 38 23Q34 28 29 25Q25 30 20 26Q15 29 12 25Q7 27 5 23Z"/>
+                    <path d="M25 15C21 7 29 3 33 7C39 4 43 12 36 17Q30 21 25 15Z" fill="var(--strawberry)"/>
+                    <path d="m29 3 4 4 5-5M33 7l1-5M30 12h.1M35 13h.1" fill="none"/>
+                </svg>
+                拾糖日和
+            </div>
+            <nav aria-label="首頁導覽">
+                <button class="button nav-toggle" type="button" aria-label="導覽選單" aria-expanded="false" aria-controls="site-links">
+                    <span aria-hidden="true"></span>
+                </button>
+                <ul id="site-links">
+                    <li><a href="#story">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Z" fill="var(--sky)"/>
+                            <path d="M12 6v14M5 9l4 .5M5 13l4 .5"/>
+                        </svg>
+                        品牌故事
+                    </a></li>
+                    <li><a href="#menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 11l14-5q4 1 4 5v9H3Z" fill="var(--butter)"/>
+                            <path d="M3 11h18M3 15.5h18M14 4l1-2"/>
+                            <circle cx="13" cy="6" r="2.5" fill="var(--strawberry)"/>
+                        </svg>
+                        菜單
+                    </a></li>
+                    <li><a href="#info">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 10C20 15 12 22 12 22S4 15 4 10a8 8 0 1 1 16 0Z" fill="var(--strawberry)"/>
+                            <circle cx="12" cy="10" r="3" fill="var(--milk)"/>
+                        </svg>
+                        地址
+                    </a></li>
+                    <li hidden>
+                        <button class="button saved-open" type="button" aria-haspopup="dialog" aria-controls="saved-dialog">
+                            <span class="saved-icon">
+                                <svg viewBox="0 0 32 32" aria-hidden="true">
+                                    <path d="M16 28C9 22 1 15 3 9C5 2 13 4 16 11C19 2 28 2 29 9C30 15 23 23 16 28Z"/>
+                                </svg>
+                                <span class="saved-count" aria-hidden="true" hidden></span>
+                            </span>
+                            我的收藏
+                        </button>
+                    </li>
+                </ul>
+            </nav>
         </div>
 
-        <div class="header_desktop">
-            <img src="images/desktop_left.png" alt="蛋糕圖1">
-            <img src="images/desktop_center.png" alt="蛋糕圖2">
-            <img src="images/desktop_right.png" alt="蛋糕圖3">
+        <div class="hero-stage">
+            <h1 lang="en">SUGAR <span>DAY<svg class="hero-heart" aria-hidden="true" viewBox="0 0 100 94" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                <path d="M47 84C42 75 4 52 6 27C7 7 35 1 47 35C58 4 91 9 91 32C91 52 60 70 47 84Z" fill="var(--strawberry)"/>
+                <path d="M16 29Q17 22 23 21" stroke="var(--milk)" stroke-width="6"/>
+            </svg></span></h1>
+
+            <div class="hero-collage">
+                <!-- 裁切座標以照片外框為單位，避開 PNG 的透明邊界。 -->
+                <svg class="hero-masks" width="0" height="0" aria-hidden="true">
+                    <defs>
+                        <clipPath id="pastry-left" clipPathUnits="objectBoundingBox">
+                            <path d="M.061 .426 L.863 .022 Q.99 -.035 .99 .106 L.99 .894 Q.99 1.035 .863 .978 L.061 .574 Q-.065 .5 .061 .426Z"/>
+                        </clipPath>
+                        <clipPath id="pastry-right" clipPathUnits="objectBoundingBox">
+                            <path d="M.939 .426 L.137 .022 Q.01 -.035 .01 .106 L.01 .894 Q.01 1.035 .137 .978 L.939 .574 Q1.065 .5 .939 .426Z"/>
+                        </clipPath>
+                        <clipPath id="pastry-center" clipPathUnits="objectBoundingBox">
+                            <path d="M.42 .083 Q.5 -.065 .58 .083 L.97 .824 Q1.046 .967 .878 .967 L.122 .967 Q-.046 .967 .03 .824Z"/>
+                        </clipPath>
+                    </defs>
+                </svg>
+                <div class="pastry pastry-left">
+                    <picture>
+                        <source media="(max-width: 699px)" srcset="images/mobile_left.png" width="311" height="435">
+                        <img src="images/desktop_left.png" width="571" height="707" loading="eager" alt="淋上巧克力醬的酥皮甜點">
+                    </picture>
+                </div>
+                <div class="pastry pastry-center">
+                    <picture>
+                        <source media="(max-width: 699px)" srcset="images/mobile_center.png" width="281" height="281">
+                        <img src="images/desktop_center.png" width="583" height="583" loading="eager" fetchpriority="high" alt="覆盆子夾心奶油甜點">
+                    </picture>
+                </div>
+                <div class="pastry pastry-right">
+                    <picture>
+                        <source media="(max-width: 699px)" srcset="images/mobile_right.png" width="264" height="390">
+                        <img src="images/desktop_right.png" width="554" height="795" loading="eager" alt="草莓與開心果奶油千層酥">
+                    </picture>
+                </div>
+
+                <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><path id="seal-text" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1 -80 0"/></defs>
+                    <circle cx="60" cy="60" r="58" fill="var(--butter)"/>
+                    <text fill="currentColor" font-size="12" font-weight="700" letter-spacing="1.4"><textPath href="#seal-text" textLength="249">HANDMADE ✦ FRESH DAILY ✦ </textPath></text>
+                    <path d="M51 47v8m18-8v8M40 63c6 22 33 22 40 0" stroke="currentColor" stroke-linecap="round" stroke-width="4.5" fill="none"/>
+                </svg>
+                <svg class="hero-trail" viewBox="0 0 188 105" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4">
+                    <path stroke-dasharray="5 8" d="M5 100C73 96 105 8 69 12C24 18 75 110 173 37"/>
+                    <path stroke-linejoin="round" d="M154 35L180 30L172 53"/>
+                </svg>
+                <svg class="hero-rays" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4">
+                    <path d="M13 35 3 14M32 32l6-25M44 47l13-9"/>
+                </svg>
+                <i class="twinkle twinkle-one" aria-hidden="true"></i>
+                <i class="twinkle twinkle-two" aria-hidden="true"></i>
+            </div>
+
+            <div class="hero-copy">
+                <p class="hero-slogan">一點甜，一點日常。</p>
+                <p class="hero_text">每天現做的手工甜點 <br> 用季節水果、奶油與麵粉 <br> 慢慢烤出剛剛好的幸福</p>
+                <div class="hero-actions">
+                    <a class="button explore-link" href="#menu">探索今日甜點 <span aria-hidden="true">↗</span></a>
+                    <a class="button visit-link" href="#info">前往店鋪 <span aria-hidden="true">♡</span></a>
+                </div>
+            </div>
         </div>
 
-        <p class="hero_text">每天現做的手工甜點 <br> 用季節水果、奶油與麵粉 <br> 慢慢烤出剛剛好的幸福</p>
-
-        <nav>
-            <ul>
-                <li><a href="#story">品牌故事</a></li>
-                <li><a href="#menu">菜單</a></li>
-                <li><a href="#info">地址</a></li>
-            </ul>
-        </nav>
+        <a class="hero-scroll" href="#story" aria-label="向下捲動，閱讀品牌故事">SCROLL
+            <svg viewBox="0 0 24 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v27m-8-9 8 9 8-9"/>
+            </svg>
+        </a>
     </header>
 
-    <main>
+    <main id="content" tabindex="-1">
         <!-- 品牌故事 -->
-        <section class="section" id="story">
-            <h2>品牌故事</h2>
-            <p>一點甜，一點日常。 <br> 拾糖日和沒有特別華麗的故事。 <br> 只是某一天，我們發現： <br> 生活好像總是在趕路。 <br>
-                趕著完成今天還沒做完的事情。 <br> 所以我們想留下一個地方， <br> 讓你可以坐下來， <br> 慢慢喝一杯茶， <br> 吃一塊剛剛好的甜點。 <br>
-                我們相信甜點不需要等待特別的日子。 <br> 今天想吃，就可以是值得慶祝的一天。</p>
-        </section>
-
-        <section class="section">
-            <h2>我們的堅持</h2>
-            <div class="value">
-                <h3>Seasonal</h3>
-                <p>選擇當季食材 <br> 依照季節更換水果與甜點， <br> 讓每一次來店裡都有一點不同。</p>
-            </div>
-            <div class="value">
-                <h3>Handmade</h3>
-                <p>每日少量製作， <br> 希望每一份甜點都維持最好的狀態。</p>
-            </div>
-            <div class="value">
-                <h3>Simple</h3>
-                <p>簡單的食材 <br> 不追求過度複雜的味道， <br> 讓奶油、麵粉、水果與巧克力自己說話。</p>
-            </div>
-        </section>
-
-        <!-- 最新消息（設計稿有，原本漏掉了） -->
-        <section class="section">
-            <h2>限定甜點出爐</h2>
-            <div class="news">
-                <time>08.31</time>
-                <p>秋季栗子系列開始販售</p>
-            </div>
-            <div class="news">
-                <time>08.24</time>
-                <p>檸檬奶霜塔重新回到菜單</p>
-            </div>
-            <div class="news">
-                <time>08.15</time>
-                <p>中秋限定餅乾禮盒開始預購</p>
+        <section class="section story" id="story" aria-labelledby="story-title">
+            <div class="story-layout">
+                <h2 class="brand-heading" id="story-title" data-reveal>
+                    <span lang="en">OUR STORY</span>品牌故事
+                </h2>
+                <div class="story-photo" data-reveal>
+                    <img src="images/story-teatime.jpg" alt="午後陽光下的草莓鮮奶油蛋糕與一杯熱茶" width="1122" height="1402" loading="lazy" decoding="async">
+                    <svg class="story-flower" aria-hidden="true" viewBox="0 0 100 100" fill="var(--milk)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+                        <path d="M47 28C37 -6 69 0 61 30C80 3 101 34 72 42C107 44 94 74 69 61C90 90 61 102 55 72C51 108 19 94 36 67C8 90 -5 56 26 53C-4 44 14 14 33 36C20 6 44 5 47 28Z"/>
+                        <circle cx="50" cy="50" r="14" fill="var(--butter)"/>
+                    </svg>
+                    <svg class="story-signature" viewBox="0 0 235 77" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                        <!-- 手寫 Sugar Day -->
+                        <path d="M37 16C56 -1 22 0 11 16S46 28 34 45C23 61 -10 49 9 40 M48 31C32 61 54 46 60 29C48 60 66 43 70 37 M84 32C79 19 60 44 68 47Q75 50 86 29C83 42 76 77 64 71S79 48 94 38 M110 29C102 20 86 42 94 46Q101 48 111 28C99 59 119 41 122 26L117 44Q127 21 135 27 M154 15L144 48M145 19C197 -14 188 55 140 48 M194 30C188 19 171 43 179 46Q186 48 195 27C183 61 201 43 207 28C193 62 215 41 221 27C219 43 207 75 197 70C187 65 218 46 231 38"/>
+                        <path d="M88 62Q129 54 171 60" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="story-copy" data-reveal>
+                    <p class="story-lead">一點甜，一點日常。</p>
+                    <p>拾糖日和沒有特別華麗的故事。<br>只是某一天，我們發現：<br>生活好像總是在趕路。<br>趕著完成今天還沒做完的事情。</p>
+                    <p>所以我們想留下一個地方，<br>讓你可以坐下來，<br>慢慢喝一杯茶，<br>吃一塊剛剛好的甜點。</p>
+                    <p>我們相信甜點不需要等待特別的日子。<br>今天想吃，就可以是值得慶祝的一天。</p>
+                </div>
             </div>
         </section>
 
-        <!-- 菜單商品介紹 -->
-        <section class="section menu" id="menu">
-            <article class="menu_item">
-                <h3>01｜草莓奶油蛋糕</h3>
-                <p class="en">Strawberry Shortcake <br> 新鮮草莓 × 香緹奶油 × 柔軟戚風</p>
-                <p class="desc">輕盈的戚風蛋糕搭配酸甜草莓， <br> 再覆上一層柔滑奶油， <br> 是拾糖日和最經典的季節甜點。</p>
-                <img src="images/Strawberry Shortcake.png" alt="草莓奶油蛋糕">
+        <section class="section values" aria-labelledby="values-title">
+            <svg class="values-wave" aria-hidden="true" viewBox="0 0 1440 64" preserveAspectRatio="none">
+                <path fill="var(--milk)" d="M0 0H1440C1240 0 1240 89 906 34S582 70 330 43S151 0 0 0Z"/>
+            </svg>
+            <h2 class="brand-heading" id="values-title" data-reveal>
+                <span lang="en">OUR VALUES</span>我們的堅持
+            </h2>
+            <div class="values-list">
+                <div class="value seasonal" data-reveal>
+                    <button type="button" class="value-action" aria-label="讓草莓彈跳、葉片搖擺" disabled>
+                        <svg class="value-art" aria-hidden="true" viewBox="0 0 240 180">
+                            <path fill="var(--butter)" stroke="none" d="M22 90C25 35 98 4 153 12S239 68 213 124S82 189 42 150Q18 131 22 90Z"/>
+                            <g class="berry berry-large">
+                                <g transform="rotate(17 139 99)">
+                                    <path fill="var(--strawberry)" d="M142 58C187 35 204 82 175 122Q145 164 126 139C89 94 95 44 142 58Z"/>
+                                    <g class="berry-leaf">
+                                        <path fill="var(--sky)" d="M142 57Q137 38 118 40L129 53Q110 48 103 65L133 61L126 76L144 62L160 72L154 59L175 57Q167 46 152 52L156 39Q144 41 142 57Z"/>
+                                        <path d="M145 48Q147 31 161 27"/>
+                                    </g>
+                                    <path d="M170 76l-2 4m-20 1-1 4m-23-3 1 4m36 12-1 4m-23 1 1 4m9 14v4"/>
+                                </g>
+                            </g>
+                            <g class="berry berry-small">
+                                <g transform="rotate(-26 89 110)">
+                                    <path fill="var(--strawberry)" d="M88 81C50 68 50 116 77 141C91 154 111 124 115 102C119 85 104 74 88 81Z"/>
+                                    <g class="berry-leaf">
+                                        <path fill="var(--sky)" d="M88 81Q69 63 64 75L77 82L64 92L83 88L91 99L95 86L109 89L102 78L111 70Q94 69 88 81Z"/>
+                                        <path d="M87 78L82 63"/>
+                                    </g>
+                                    <path d="M74 103l1 3m25-6-1 3m-14 8v3m5 12v2"/>
+                                </g>
+                            </g>
+                            <path fill="var(--milk)" d="M64 33Q64 48 49 51Q64 53 64 68Q67 53 80 51Q66 48 64 33Z"/>
+                            <path d="M192 110v16m-8-8h16"/>
+                        </svg>
+                    </button>
+                    <h3 lang="en">Seasonal</h3>
+                    <p><strong>選擇當季食材</strong>依照季節更換水果與甜點，<br>讓每一次來店裡都有一點不同。</p>
+                </div>
+                <div class="value handmade" data-reveal>
+                    <button type="button" class="value-action" aria-label="攪拌奶油" disabled>
+                        <svg class="value-art" aria-hidden="true" viewBox="0 0 240 180">
+                            <path fill="var(--strawberry)" stroke="none" d="M33 43C71 -4 187 20 212 62C255 134 165 188 76 162C31 149 2 82 33 43Z"/>
+                            <ellipse cx="115" cy="95" rx="66" ry="13" fill="var(--sky)"/>
+                            <g class="cream">
+                                <path fill="var(--milk)" d="M62 96Q65 77 83 78Q80 68 100 66Q116 64 111 53Q137 57 137 73Q159 72 165 96Z"/>
+                                <path d="M85 79Q110 83 119 70M111 87Q128 89 138 73"/>
+                            </g>
+                            <g class="whisk">
+                                <g transform="rotate(35 146 77)">
+                                    <rect x="139" y="7" width="14" height="57" rx="7" fill="var(--butter)"/>
+                                    <path d="M146 64C105 109 127 124 145 124S183 106 146 64ZM146 64C129 108 140 124 146 124S163 115 146 64Z"/>
+                                    <path d="M140 55h12m-12 6h12"/>
+                                </g>
+                            </g>
+                            <path d="M52 98Q54 134 91 146L92 151H138L140 146Q172 137 178 98Z" fill="var(--sky)"/>
+                            <path fill="var(--milk)" d="M49 92C75 103 153 103 181 92L180 102C153 113 75 112 49 102Z"/>
+                            <path d="M68 117Q70 126 84 133M60 62L50 53M78 54L75 40M91 51L95 43"/>
+                            <path d="M190 50Q194 34 206 39Q216 48 193 62Q166 46 181 41Q188 39 190 50Z" fill="var(--milk)"/>
+                        </svg>
+                    </button>
+                    <h3 lang="en">Handmade</h3>
+                    <p><strong>每日少量製作，</strong>希望每一份甜點都維持最好的狀態。</p>
+                </div>
+                <div class="value simple" data-reveal>
+                    <button type="button" class="value-action" aria-label="讓牛奶瓶傾斜、雞蛋滾動" disabled>
+                        <svg class="value-art" aria-hidden="true" viewBox="0 0 240 180">
+                            <path fill="var(--milk)" stroke="none" d="M17 112C2 54 99 6 153 11Q203 14 217 78C237 180 40 197 17 112Z"/>
+                            <g class="milk-bottle">
+                                <path fill="var(--sky)" d="M83 47H118V65C118 73 134 77 134 93V139Q101 146 67 139V93C67 78 83 74 83 65Z"/>
+                                <path fill="var(--milk)" d="M68 89C93 80 113 99 133 89V139Q101 146 68 139Z"/>
+                                <rect x="78" y="36" width="45" height="14" rx="4" fill="var(--strawberry)"/>
+                                <path d="M83 56H118M79 96V123" stroke-width="2.5"/>
+                                <path fill="var(--strawberry)" d="M105 109C90 92 84 115 105 123C128 110 114 94 105 109Z"/>
+                            </g>
+                            <g class="egg-back">
+                                <path d="M150 141C128 128 151 75 169 82C189 88 198 153 150 141Z" fill="var(--butter)"/>
+                            </g>
+                            <g class="egg-front">
+                                <path fill="var(--milk)" d="M120 149C93 139 126 95 148 106C174 120 151 161 120 149Z"/>
+                                <path d="M121 129Q124 122 131 120"/>
+                            </g>
+                            <path d="M158 53V29M146 41H170M184 48V62M177 55H191"/>
+                        </svg>
+                    </button>
+                    <h3 lang="en">Simple</h3>
+                    <p><strong>簡單的食材</strong>不追求過度複雜的味道，<br>讓奶油、麵粉、<span>水果與巧克力自己說話。</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 限定甜點公告 -->
+        <section class="section releases" aria-labelledby="release-title">
+            <div class="release-ticket" data-reveal>
+                <div class="release-heading">
+                    <h2 id="release-title" class="brand-heading"><span lang="en">WHAT’S NEW</span>限定甜點出爐</h2>
+                    <button type="button" class="oven-action" aria-label="打開烤箱，讓蛋糕出爐" disabled>
+                        <svg class="oven" viewBox="0 0 156 120" aria-hidden="true">
+                            <g transform="rotate(-5 78 65)">
+                                <path d="M31 93v14h15l2-14m60 0 1 14h15V93" fill="var(--strawberry)"/>
+                                <rect x="20" y="25" width="115" height="76" rx="12" fill="var(--milk)"/>
+                                <rect class="oven-light" x="29" y="45" width="72" height="47" rx="7" fill="var(--sky)"/>
+                                <path d="M37 83h56M108 25v76"/>
+                                <circle cx="121" cy="46" r="8" fill="var(--butter)"/>
+                                <circle cx="121" cy="72" r="8" fill="var(--strawberry)"/>
+                                <path d="m121 46 4-4m-4 30v-5m-2 22h4"/>
+                                <g class="oven-cake">
+                                    <path d="M45 69c-8-8 2-16 9-13 5-8 20-8 25 0 12-3 15 10 8 14Z" fill="var(--butter)"/>
+                                    <path d="M43 68h46l-5 15H48Z" fill="var(--strawberry)"/>
+                                    <path d="m57 72 1 7m8-7v7m9-7-1 7M55 60l3-1m8-4h1m8 6 3-1"/>
+                                </g>
+                                <g class="oven-door">
+                                    <rect class="oven-glass" x="26" y="29" width="78" height="63" rx="7" fill="var(--sky)" fill-opacity=".65" opacity="0"/>
+                                    <path d="M36 35h58"/>
+                                </g>
+                            </g>
+                            <g class="oven-steam">
+                                <path d="M66 16C60 10 72 9 66 3"/>
+                                <path d="M78 15C73 9 84 9 79 2"/>
+                            </g>
+                            <path d="M12 46 4 42m10-8-5-9m132 48 10-6m-10 17 10 3"/>
+                            <path d="M126 12C117 0 107 12 128 23C146 8 132 0 126 12Z" fill="var(--strawberry)"/>
+                            <g class="oven-stars" fill="var(--milk)" stroke-width="2.3">
+                                <path d="M18 4Q19 15 29 16Q19 17 18 28Q17 17 7 16Q17 15 18 4Z"/>
+                                <path d="M145 24Q146 33 154 34Q146 35 145 44Q144 35 136 34Q144 33 145 24Z"/>
+                                <path d="M12 70Q13 78 20 79Q13 80 12 88Q11 80 4 79Q11 78 12 70Z"/>
+                            </g>
+                        </svg>
+                    </button>
+                    <span class="oven-caption" role="status" aria-live="polite"></span>
+                </div>
+                <ul class="release-list">
+                    <li class="news">
+                        <time datetime="08-31">08.31</time>
+                        <p>秋季栗子系列限定販售</p>
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="var(--strawberry)" d="M24 5C18 15 5 16 5 30C5 45 43 46 43 30C43 16 31 15 24 5Z"/>
+                            <path fill="var(--butter)" d="M5 30C17 26 31 26 43 30C43 46 5 45 5 30Z"/>
+                            <path d="M13 24l5-5m-2 15h.5m7 2h.5m8-2h.5"/>
+                        </svg>
+                        <span class="event-new" lang="en" hidden>NEW</span>
+                        <button class="event-open" type="button" aria-haspopup="dialog" aria-controls="event-dialog" aria-label="查看活動詳情，秋季栗子系列限定販售" hidden><span>查看活動詳情</span></button>
+                    </li>
+                    <li class="news">
+                        <time datetime="08-24">08.24</time>
+                        <p>檸檬奶霜蛋糕限時回歸</p>
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="var(--butter)" d="M5 35C7 17 20 10 30 13Q38 8 37 18C42 32 29 43 14 41Q4 45 5 35Z"/>
+                            <path fill="var(--sky)" d="M32 13Q32 2 46 4Q44 15 32 13Z"/>
+                            <path d="M12 30q1-6 8-9"/>
+                        </svg>
+                        <span class="event-new" lang="en" hidden>NEW</span>
+                        <button class="event-open" type="button" aria-haspopup="dialog" aria-controls="event-dialog" aria-label="查看活動詳情，檸檬奶霜蛋糕限時回歸" hidden><span>查看活動詳情</span></button>
+                    </li>
+                    <li class="news">
+                        <time datetime="08-15">08.15</time>
+                        <p>中秋限定節慶禮盒開放預購</p>
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="var(--strawberry)" d="M24 16C-8 15 17-10 24 16C32-9 55 14 24 16Z"/>
+                            <path fill="var(--butter)" d="M8 21h32v21H8zM5 16h38v8H5z"/>
+                            <path fill="var(--strawberry)" d="M20 16h8v26h-8z"/>
+                        </svg>
+                        <span class="event-new" lang="en" hidden>NEW</span>
+                        <button class="event-open" type="button" aria-haspopup="dialog" aria-controls="event-dialog" aria-label="查看活動詳情，中秋限定節慶禮盒開放預購" hidden><span>查看活動詳情</span></button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 甜點介紹 -->
+        <section class="section menu" id="menu" aria-labelledby="menu-title">
+            <h2 class="brand-heading" id="menu-title" data-reveal><span lang="en">OUR DESSERTS</span>甜點介紹</h2>
+            <article class="menu_item shortcake" data-dessert-id="shortcake" data-reveal>
+                <div class="dessert-visual">
+                    <button class="dessert-photo" type="button" aria-label="查看草莓奶油蛋糕" aria-haspopup="dialog" aria-controls="dessert-dialog" disabled>
+                        <img src="images/Strawberry Shortcake.png" alt="草莓奶油蛋糕" width="202" height="164" loading="lazy" decoding="async">
+                    </button>
+                    <span class="dessert-number">01</span>
+                    <svg class="dessert-sketch" viewBox="0 0 96 100" aria-hidden="true">
+                        <g transform="rotate(23 48 50)">
+                            <path fill="var(--strawberry)" d="M47 27C4 13 5 58 36 87Q48 99 60 86C100 44 81 12 47 27Z"/>
+                            <path fill="var(--sky)" d="M46 25Q44 10 28 8L35 23Q21 18 14 30L37 28L31 43L48 33L62 42L58 29L81 29Q72 16 58 22L65 8Q50 10 46 25Z"/>
+                            <path d="m29 49 2 4m16-8v4m17 0-2 4m-23 8 1 4m14-4-1 4m-6 10v3M47 22 43 6"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="dessert-copy">
+                    <h3>草莓奶油蛋糕</h3>
+                    <p class="en" lang="en">Strawberry Shortcake</p>
+                    <p class="ingredients">新鮮草莓 × 香緹奶油 × 柔軟戚風</p>
+                    <p class="desc">輕盈的戚風蛋糕搭配酸甜草莓，<br>再覆上一層柔滑奶油，<br>是拾糖日和最經典的季節甜點。</p>
+                    <button class="dessert-more" type="button" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
+                </div>
             </article>
 
-            <article class="menu_item">
-                <h3>02｜海鹽焦糖布丁</h3>
-                <p class="en">Sea Salt Caramel Pudding <br> 焦糖 × 牛奶 × 海鹽</p>
-                <p class="desc">微苦焦糖與濃郁牛奶交織， <br> 最後以一點海鹽收尾， <br> 甜而不膩。</p>
-                <img src="images/Sea Salt Caramel Pudding.png" alt="海鹽焦糖布丁">
+            <article class="menu_item pudding" data-dessert-id="pudding" data-reveal>
+                <div class="dessert-visual">
+                    <button class="dessert-photo" type="button" aria-label="查看海鹽焦糖布丁" aria-haspopup="dialog" aria-controls="dessert-dialog" disabled>
+                        <img src="images/Sea Salt Caramel Pudding.png" alt="海鹽焦糖布丁" width="202" height="164" loading="lazy" decoding="async">
+                    </button>
+                    <span class="dessert-number">02</span>
+                    <svg class="dessert-sketch" viewBox="0 0 100 96" aria-hidden="true">
+                        <ellipse cx="49" cy="74" rx="45" ry="15" fill="var(--milk)"/>
+                        <path d="M18 68 27 34H71L80 68C83 84 16 84 18 68Z" fill="var(--butter)"/>
+                        <path d="M24 46C31 44 34 61 41 51S55 45 58 51S66 55 67 48Q69 44 74 46L71 34C70 22 26 22 27 34Z" fill="var(--strawberry)"/>
+                        <path d="M32 59 30 67M49 17V5M30 19 23 9M68 19 74 9"/>
+                    </svg>
+                </div>
+                <div class="dessert-copy">
+                    <h3>海鹽焦糖布丁</h3>
+                    <p class="en" lang="en">Sea Salt Caramel Pudding</p>
+                    <p class="ingredients">焦糖 × 牛奶 × 海鹽</p>
+                    <p class="desc">微苦焦糖與濃郁牛奶交織，<br>最後以一點海鹽收尾，<br>甜而不膩。</p>
+                    <button class="dessert-more" type="button" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
+                </div>
             </article>
 
-            <article class="menu_item">
-                <h3>03｜檸檬奶霜塔</h3>
-                <p class="en">Lemon Cream Tart <br> 檸檬 × 奶油 × 杏仁塔皮</p>
-                <p class="desc">酥脆塔皮裡藏著清爽檸檬餡， <br> 搭配柔軟奶霜， <br> 酸甜之間帶著淡淡的奶香。</p>
-                <img src="images/Lemon Cream Tart.png" alt="檸檬奶霜塔">
+            <article class="menu_item tart" data-dessert-id="tart" data-reveal>
+                <div class="dessert-visual">
+                    <button class="dessert-photo" type="button" aria-label="查看檸檬奶霜塔" aria-haspopup="dialog" aria-controls="dessert-dialog" disabled>
+                        <img src="images/Lemon Cream Tart.png" alt="檸檬奶霜塔" width="202" height="164" loading="lazy" decoding="async">
+                    </button>
+                    <span class="dessert-number">03</span>
+                    <svg class="dessert-sketch" viewBox="0 0 100 96" aria-hidden="true">
+                        <g transform="rotate(-24 50 54)">
+                            <path d="M51 40Q25 42 24 12Q48 14 51 40Q54 11 82 16Q77 40 51 40Z" fill="var(--sky)"/>
+                            <path d="M9 41H91A41 41 0 0 1 9 41Z" fill="var(--butter)"/>
+                            <path d="M17 42A33 33 0 0 0 83 42M25 63 50 42 74 64M50 42V74"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="dessert-copy">
+                    <h3>檸檬奶霜塔</h3>
+                    <p class="en" lang="en">Lemon Cream Tart</p>
+                    <p class="ingredients">檸檬 × 奶油 × 杏仁塔皮</p>
+                    <p class="desc">酥脆塔皮裡藏著清爽檸檬餡，<br>搭配柔軟奶霜，<br>酸甜之間帶著淡淡的奶香。</p>
+                    <button class="dessert-more" type="button" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
+                </div>
             </article>
+        </section>
+
+        <!-- 今天吃什麼？ -->
+        <section class="daily-pick" aria-labelledby="pick-title" hidden>
+            <div class="pick-box">
+                <h2 id="pick-title"><span lang="en">What should I eat today?</span>今天想吃一點什麼呢？</h2>
+                <div class="pick-art" aria-hidden="true">
+                    <svg class="pick-gift" viewBox="0 0 320 230" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="163" cy="208" rx="104" ry="10" fill="currentColor" fill-opacity=".09" stroke="none"/>
+                        <g transform="rotate(-5 157 132)">
+                            <path d="M94 115h132l-5 85q-63 6-122 0Z" fill="var(--milk)"/>
+                            <path d="M145 118h28v85h-28Z" fill="var(--strawberry)"/>
+                            <path d="M88 100q70-5 144 0v27q-74-4-144 0Z" fill="var(--butter)"/>
+                            <path d="M144 98h31v27h-31Z" fill="var(--strawberry)"/>
+                            <path d="M159 94C102 95 98 57 119 56q19-2 40 38C181 38 215 51 206 73Q199 91 159 94Z" fill="var(--strawberry)"/>
+                            <path d="M126 73q15 6 26 19m40-23q-15 8-25 23"/>
+                            <path d="M151 97q-3-17 10-15t8 15Z" fill="var(--milk)"/>
+                            <path d="M116 152v6m83-6v6m-78 10q37 31 74 0"/>
+                            <path d="M110 164h10m78 0h10" stroke="var(--strawberry)" stroke-width="6"/>
+                        </g>
+                        <path d="M63 122C14 99 59 73 70 101C81 65 115 98 63 122Z" fill="var(--strawberry)" transform="rotate(-14 62 106)"/>
+                        <path d="M256 60q0 19 19 22-18 4-19 23-3-20-19-23 17-2 19-22ZM77 31q1 14 15 17-14 3-15 16-3-14-15-16 14-3 15-17Z" fill="var(--butter)"/>
+                        <path d="M160 36V15m-15 25-9-16m39 15 10-18m70 120 22-10m-20 24 19 3M68 151l-19-6m19 21-18 5"/>
+                    </svg>
+                    <div class="pick-photo" hidden></div>
+                </div>
+                <div class="pick-controls">
+                    <p class="pick-message" aria-live="polite" aria-atomic="true"></p>
+                    <p class="pick-spinning" aria-hidden="true" hidden></p>
+                    <div class="pick-actions">
+                        <button type="button" class="button pick-view" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
+                        <button type="button" class="button pick-start">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h2c7 0 7 12 14 12h2m-4-4 4 4-4 4M3 18h2q3 0 5-3m4-6q2-3 5-3h2m-4-4 4 4-4 4"/>
+                            </svg>
+                            <span>幫我選一個！</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- 價目表 -->
-        <section class="section price">
-            <h4>Cake｜蛋糕</h4>
-            <table>
-                <thead>
-                    <tr><th>品項</th><th>價格</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>草莓奶油蛋糕</td><td>NT$180</td></tr>
-                    <tr><td>伯爵茶戚風</td><td>NT$160</td></tr>
-                    <tr><td>焦糖香蕉蛋糕</td><td>NT$170</td></tr>
-                    <tr><td>巧克力榛果蛋糕</td><td>NT$190</td></tr>
-                </tbody>
-            </table>
-
-            <h4>Tart &amp; Pie｜塔派</h4>
-            <table>
-                <thead>
-                    <tr><th>品項</th><th>價格</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>檸檬奶霜塔</td><td>NT$150</td></tr>
-                    <tr><td>蘋果肉桂派</td><td>NT$160</td></tr>
-                    <tr><td>栗子蒙布朗塔</td><td>NT$180</td></tr>
-                    <tr><td>焦糖堅果塔</td><td>NT$170</td></tr>
-                </tbody>
-            </table>
+        <section class="section price" aria-labelledby="price-title">
+            <h2 class="brand-heading" id="price-title" data-reveal><span lang="en">PRICE LIST</span>價目表</h2>
+            <div class="price-filters" role="group" aria-label="價目表分類" hidden>
+                <button class="price-filter" type="button" data-filter="all" aria-pressed="true" aria-controls="price-products">全部 <span lang="en">All</span></button>
+                <button class="price-filter" type="button" data-filter="cake" aria-pressed="false" aria-controls="price-products">蛋糕 <span lang="en">Cake</span></button>
+                <button class="price-filter" type="button" data-filter="tart" aria-pressed="false" aria-controls="price-products">塔派 <span lang="en">Tart &amp; Pie</span></button>
+            </div>
+            <p class="price-status" role="status" aria-atomic="true">共 9 款甜點，布丁價格待確認</p>
+            <div class="price-columns" id="price-products">
+                <div class="price-group" data-category="cake" data-reveal>
+                    <h3 id="cake-title">
+                        <span lang="en">Cake</span>｜蛋糕
+                        <svg aria-hidden="true" viewBox="0 0 88 78">
+                            <g transform="rotate(-7 44 39)">
+                                <path fill="var(--butter)" d="M8 36 56 20Q72 22 80 32V62Q45 73 8 62Z"/>
+                                <path fill="var(--milk)" d="M8 47Q44 57 80 47V55Q45 65 8 55Z"/>
+                                <path fill="var(--milk)" d="M8 36 55 19Q75 20 80 32V39Q75 46 69 40Q64 50 54 43Q46 51 38 44Q30 49 22 43Q12 47 8 40Z"/>
+                                <path fill="var(--strawberry)" d="M34 27Q28 12 47 13Q65 13 59 26Q50 36 34 27Z"/>
+                                <path d="m47 14 1-9m-1 9-7-6m7 6 7-6m-13 14v1m11-1v1m-5 3v1"/>
+                            </g>
+                        </svg>
+                    </h3>
+                    <table aria-labelledby="cake-title">
+                        <thead>
+                            <tr><th scope="col"><span>品項</span></th><th scope="col"><span>價格</span></th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span><b class="price-name">草莓奶油蛋糕</b></span></td><td>NT$180</td></tr>
+                            <tr><td><span><b class="price-name">伯爵茶戚風</b></span></td><td>NT$160</td></tr>
+                            <tr><td><span><b class="price-name">焦糖香蕉蛋糕</b></span></td><td>NT$170</td></tr>
+                            <tr><td><span><b class="price-name">巧克力榛果蛋糕</b></span></td><td>NT$190</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="price-group" data-category="tart" data-reveal>
+                    <h3 id="tart-title">
+                        <span lang="en">Tart &amp; Pie</span>｜塔派
+                        <svg aria-hidden="true" viewBox="0 0 88 78">
+                            <g transform="rotate(6 44 39)">
+                                <path fill="var(--butter)" d="M7 41Q44 24 81 41L74 60Q44 74 14 60Z"/>
+                                <path d="M20 48 23 58M32 52 33 61M45 52V62M58 52 57 61M70 48 67 58"/>
+                                <path fill="var(--milk)" d="M10 39Q12 30 26 28Q21 19 41 16Q50 15 52 7Q64 13 60 23Q75 24 76 40Z"/>
+                                <path d="M26 28Q47 34 60 23M18 34Q37 43 59 33"/>
+                                <path fill="var(--butter)" d="M6 39Q10 32 19 39Q27 35 33 41Q43 36 53 41Q60 35 69 39Q79 31 82 39Q83 47 71 45Q64 51 57 47Q49 54 43 49Q34 54 28 47Q19 50 15 45Q6 46 6 39Z"/>
+                            </g>
+                        </svg>
+                    </h3>
+                    <table aria-labelledby="tart-title">
+                        <thead>
+                            <tr><th scope="col"><span>品項</span></th><th scope="col"><span>價格</span></th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span><b class="price-name">檸檬奶霜塔</b></span></td><td>NT$150</td></tr>
+                            <tr><td><span><b class="price-name">蘋果肉桂派</b></span></td><td>NT$160</td></tr>
+                            <tr><td><span><b class="price-name">栗子蒙布朗塔</b></span></td><td>NT$180</td></tr>
+                            <tr><td><span><b class="price-name">焦糖堅果塔</b></span></td><td>NT$170</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="price-group" data-category="pudding" data-reveal>
+                    <h3 id="pudding-title"><span lang="en">Pudding</span>｜布丁</h3>
+                    <table aria-labelledby="pudding-title">
+                        <thead><tr><th scope="col"><span>品項</span></th><th scope="col"><span>價格</span></th></tr></thead>
+                        <tbody><tr><td><span><b class="price-name">海鹽焦糖布丁</b></span></td><td class="price-pending">價格待確認</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
         </section>
 
         <!-- 店鋪資訊 -->
-        <section class="section" id="info">
-            <h2>店鋪資訊</h2>
-            <p>地址 <br> 台北市大安區日和街 18 號 <br> 🕐 11:00 — 20:00 <br> 週一公休 <br> ☎ 02-1234-5678</p>
-            <p>交通方式 <br> 捷運： <br> 忠孝復興站 3 號出口 <br> 步行約 8 分鐘。</p>
+        <section class="section store" id="info" aria-labelledby="store-title">
+            <svg class="store-wave" aria-hidden="true" viewBox="0 0 1440 72" preserveAspectRatio="none">
+                <path fill="var(--milk)" d="M0 0H1440C1210 0 1182 102 880 43S584 15 384 48S152 0 0 0Z"/>
+            </svg>
+            <div class="store-layout">
+                <h2 id="store-title" data-reveal class="brand-heading"><span lang="en">VISIT US</span>店鋪資訊</h2>
+                <svg class="storefront" data-reveal viewBox="0 0 480 354" aria-hidden="true" fill="var(--milk)" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- 招牌與店面 -->
+                    <path d="M80 94H400V301H80Z"/>
+                    <rect x="73" y="297" width="334" height="14" rx="4" fill="var(--butter)"/>
+                    <rect x="87" y="42" width="306" height="60" rx="14"/>
+                    <text x="240" y="79" fill="currentColor" stroke="none" font-size="30" font-weight="700" letter-spacing="2" text-anchor="middle">SUGAR DAY</text>
+                    <path d="M123 57Q124 67 134 68Q124 70 123 80Q121 70 112 68Q121 67 123 57ZM357 57Q358 67 368 68Q358 70 357 80Q355 70 346 68Q355 67 357 57Z" fill="var(--butter)" stroke-width="2.5"/>
+
+                    <!-- 甜點櫥窗 -->
+                    <rect x="107" y="168" width="147" height="95" rx="9" fill="var(--sky)"/>
+                    <path d="M128 168V184M216 168V184M141 197v4m62-4v4" fill="none"/>
+                    <path d="M114 195q14-30 28 0ZM202 195q14-30 28 0Z" fill="var(--butter)"/>
+                    <path d="M157 198l17-17m-10 22 9-9" stroke="var(--milk)" stroke-width="6"/>
+                    <path d="M107 248H254V263H107Z" fill="var(--butter)"/>
+                    <g stroke-width="2.7">
+                        <path d="M120 248V230q23-9 46 0V248Z"/>
+                        <path d="M120 238h46M124 232q5 6 10 0q6 6 11 0q6 6 11 0q4 5 8 0"/>
+                        <path d="M136 225a7 7 0 1 1 14 0ZM143 216l3-6" fill="var(--strawberry)"/>
+                        <path d="M180 235h24l-4 13H184Zm32 0h24l-4 13H216Z" fill="var(--strawberry)"/>
+                        <path d="M180 235q-1-7 6-8q7-2 7-8q13 6 11 16ZM212 235q-1-7 6-8q7-2 7-8q13 6 11 16Z"/>
+                    </g>
+                    <rect x="101" y="260" width="159" height="10" rx="4"/>
+
+                    <!-- 玻璃門與心形吊牌 -->
+                    <path d="M277 297V181q0-15 14-15h69q13 0 13 15V297Z" fill="var(--butter)"/>
+                    <rect x="289" y="179" width="72" height="83" rx="6" fill="var(--sky)"/>
+                    <path d="M301 198l9-9m-6 18 16-16" stroke="var(--milk)" stroke-width="5"/>
+                    <path d="M305 218l20-19 20 19" stroke-width="2.5" fill="none"/>
+                    <g transform="rotate(6 325 228)" stroke-width="2.5">
+                        <rect x="303" y="216" width="44" height="26" rx="5"/>
+                        <path d="M325 226c-6-9-16 1 0 10C341 227 331 217 325 226Z" fill="var(--strawberry)"/>
+                    </g>
+                    <path d="M298 278h54"/>
+                    <circle cx="290" cy="251" r="5"/>
+
+                    <!-- 粉白相間的波浪遮雨棚 -->
+                    <path d="M80 94H400L420 137Q402 166 384 137Q366 166 348 137Q330 166 312 137Q294 166 276 137Q258 166 240 137Q222 166 204 137Q186 166 168 137Q150 166 132 137Q114 166 96 137Q78 166 60 137Z"/>
+                    <path d="M80 94H112L96 137Q78 166 60 137ZM144 94H176L168 137Q150 166 132 137ZM208 94H240V137Q222 166 204 137ZM272 94H304L312 137Q294 166 276 137ZM336 94H368L384 137Q366 166 348 137Z" fill="var(--strawberry)"/>
+                    <path d="M60 137H420" stroke-width="2.5"/>
+
+                    <!-- 店外的盆栽和小立牌 -->
+                    <path d="M30 312H452M102 327h81m10 0h13m74 3h29m13 0h52" fill="none"/>
+                    <path d="M66 272C44 271 28 248 42 237Q36 222 53 217C50 184 91 178 92 211Q113 213 105 235C122 258 102 274 66 272Z" fill="var(--butter)"/>
+                    <path d="M74 274V213m0 34 16-17m-16 25-17-13" fill="none"/>
+                    <path d="M49 271H99L92 310H56Z" fill="var(--strawberry)"/>
+                    <rect x="46" y="266" width="56" height="11" rx="4"/>
+                    <path d="M390 244H429L443 312H427L412 267Z" fill="var(--butter)"/>
+                    <path d="M362 312 374 244H429L417 312Z"/>
+                    <path d="M375 299h32m-28-8 4-13h23l-3 13Zm5-14c-3-15 23-15 21 0Z" fill="var(--strawberry)" stroke-width="2.7"/>
+                    <path d="M396 264l2-5"/>
+                    <path d="M38 160v24m-12-12h24m389 3v16m-8-8h16m-21-96 10-16m0 31 18-5m-398 2-16-8" fill="none"/>
+                </svg>
+                <dl class="store-details">
+                    <div>
+                        <dt>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 10C20 15 12 22 12 22S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            地址
+                        </dt>
+                        <dd>
+                            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%92%8C%E5%B9%B3%E6%9D%B1%E8%B7%AF18%E8%99%9F" target="_blank" rel="noopener noreferrer" aria-label="台北市大安區和平東路18號，在新分頁開啟 Google 地圖">
+                                台北市大安區和平東路18號<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg>
+                            </a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9.5"/>
+                                <path d="M12 6.5V12l4 2.5"/>
+                            </svg>
+                            營業時間
+                        </dt>
+                        <dd><time datetime="11:00">11:00</time>－<time datetime="20:00">20:00</time></dd>
+                    </div>
+                    <div>
+                        <dt>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="4.5" width="18" height="16.5" rx="3"/>
+                                <path d="M7 2v5m10-5v5M3 10h18M9 15.5h6"/>
+                            </svg>
+                            公休日
+                        </dt>
+                        <dd>週一公休</dd>
+                    </div>
+                    <div>
+                        <dt>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 3 11 8 8 11q2 3.5 5 5l3-3 5 3c1 .7 0 4-2 5C13 23 1 11 3 5c1-2 4-3 5-2Z"/>
+                            </svg>
+                            電話
+                        </dt>
+                        <dd><a href="tel:+886212345678">02-1234-5678</a></dd>
+                    </div>
+                    <div>
+                        <dt>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="4" y="2" width="16" height="16" rx="4"/>
+                                <path d="M4 11h16M12 3v8m-4 4h.5m7 0h.5M8 18l-3 4m11-4 3 4"/>
+                            </svg>
+                            交通方式
+                        </dt>
+                        <dd>捷運忠孝復興站3號出口，<span class="walk-time">步行約8分鐘。</span></dd>
+                    </div>
+                </dl>
+            </div>
         </section>
     </main>
 
-    <footer>拾糖日和</footer>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand" data-reveal>
+                <p lang="en">SUGAR DAY</p>
+                <p>拾糖日和<span>一點甜，一點日常。</span></p>
+            </div>
+            <a class="back-to-top" href="#top" aria-label="返回頂端" title="返回頂端">
+                <svg viewBox="0 0 72 92" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 59l9 17m19-17-9 17" />
+                    <path d="M26 76h20l-2 11q-8 3-16 0Z" fill="var(--butter)"/>
+                    <path d="M28 81h16"/>
+                    <path d="M36 3C17 3 4 16 4 33q0 16 20 33h24q20-17 20-33C68 16 55 3 36 3Z" fill="var(--strawberry)"/>
+                    <path d="M36 3C13 9 11 41 28 66h16C61 41 59 9 36 3Z" fill="var(--milk)"/>
+                    <path d="M36 31V15m-7 7 7-7 7 7" stroke-width="2.8"/>
+                    <path d="M22 58q14 4 28 0l-2 8H24Z" fill="var(--butter)"/>
+                </svg>
+                <span lang="en">TOP</span>
+            </a>
+        </div>
+    </footer>
+
+    <template id="heart-template">
+        <button class="save-heart" type="button" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 28C9 22 1 15 3 9C5 2 13 4 16 11C19 2 28 2 29 9C30 15 23 23 16 28Z"/>
+            </svg>
+            <span class="heart-sparks" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+        </button>
+    </template>
+    <p class="save-toast" role="status" aria-atomic="true"></p>
+
+    <dialog class="saved-dialog" id="saved-dialog" aria-labelledby="saved-title">
+        <div class="saved-panel">
+            <div class="saved-head">
+                <h2 id="saved-title">我的收藏</h2>
+                <button class="detail-close" type="button" aria-label="關閉我的收藏" autofocus>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M5 5l14 14M19 5 5 19"/>
+                    </svg>
+                </button>
+            </div>
+            <ul class="saved-list"></ul>
+            <p class="saved-empty">還沒有收藏的甜點。<br>點一下甜點旁的愛心，就能把它存到這裡。</p>
+            <p class="saved-note" role="status" aria-atomic="true"></p>
+        </div>
+    </dialog>
+
+    <!-- 三款甜點共用一個視窗，開啟時填入目前商品。 -->
+    <dialog id="dessert-dialog" class="dessert-dialog" aria-labelledby="detail-name" aria-describedby="detail-description">
+        <button type="button" class="detail-close" aria-label="關閉商品介紹" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M5 5l14 14M19 5 5 19"/>
+            </svg>
+        </button>
+        <div class="detail-scroll" tabindex="0" role="region" aria-label="甜點詳細資料">
+            <div class="detail-art">
+                <div class="detail-frame"></div>
+            </div>
+            <div class="detail-copy">
+                <h2 id="detail-name"></h2>
+                <p class="detail-en" lang="en"></p>
+                <p id="detail-description"></p>
+                <dl class="detail-facts">
+                    <div><dt>主要食材</dt><dd data-field="ingredients"></dd></div>
+                    <div><dt>甜度與口感</dt><dd data-field="taste"></dd></div>
+                    <div><dt>過敏原資訊</dt><dd data-field="allergens"></dd></div>
+                    <div><dt>商品價格</dt><dd data-field="price"></dd></div>
+                </dl>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 三則公告共用活動視窗。詳細資訊尚未提供時明確標示待補。 -->
+    <dialog id="event-dialog" class="event-dialog" aria-labelledby="event-title" aria-describedby="event-note">
+        <div class="event-panel" tabindex="0" role="region" aria-label="活動詳細資料">
+            <div class="event-head">
+                <span class="event-eyebrow" lang="en">SUGAR DAY · WHAT’S NEW</span>
+                <button class="event-close" type="button" aria-label="關閉活動詳情" autofocus>×</button>
+            </div>
+            <p class="event-date" aria-hidden="true"></p>
+            <h2 id="event-title"></h2>
+            <dl class="event-facts">
+                <div><dt>公告日期</dt><dd data-event-field="announcement"></dd></div>
+                <div><dt>活動期間</dt><dd>待補</dd></div>
+                <div><dt>詳細介紹</dt><dd>待補</dd></div>
+                <div><dt>販售數量</dt><dd>待補</dd></div>
+                <div><dt>預購方式</dt><dd>待補</dd></div>
+            </dl>
+            <p class="event-note" id="event-note">活動資訊以公告為準，其餘內容待補。</p>
+        </div>
+    </dialog>
 </body>
 </html>
