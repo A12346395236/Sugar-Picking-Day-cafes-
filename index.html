@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script defer src="interactions.js"></script>
     <script defer src="store.js"></script>
+    <script defer src="moments.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#content">跳至主要內容</a>
@@ -15,7 +16,7 @@
     <header class="hero">
         <div class="nav-shade" aria-hidden="true" hidden></div>
         <div class="hero-bar">
-            <div class="hero-logo">
+            <button class="hero-logo" type="button" aria-label="拾糖日和品牌 Logo">
                 <svg viewBox="0 0 52 48" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="var(--milk)">
                     <path d="M5 23 33 12Q44 13 47 21L46 39Q27 47 5 39Z"/>
                     <path d="M5 29Q27 35 46 28V34Q26 40 5 34Z" fill="var(--butter)"/>
@@ -24,7 +25,7 @@
                     <path d="m29 3 4 4 5-5M33 7l1-5M30 12h.1M35 13h.1" fill="none"/>
                 </svg>
                 拾糖日和
-            </div>
+            </button>
             <nav aria-label="首頁導覽">
                 <button class="button nav-toggle" type="button" aria-label="導覽選單" aria-expanded="false" aria-controls="site-links">
                     <span aria-hidden="true"></span>
@@ -68,7 +69,7 @@
         </div>
 
         <div class="hero-stage">
-            <h1 lang="en">SUGAR <span>DAY<svg class="hero-heart" aria-hidden="true" viewBox="0 0 100 94" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <h1 lang="en" aria-label="SUGAR DAY"><b class="brand-word" aria-hidden="true"><i class="brand-letter" style="--letter-order:0">S</i><i class="brand-letter" style="--letter-order:1">U</i><i class="brand-letter" style="--letter-order:2">G</i><i class="brand-letter" style="--letter-order:3">A</i><i class="brand-letter" style="--letter-order:4">R</i></b> <span aria-hidden="true"><b class="brand-word" aria-hidden="true"><i class="brand-letter" style="--letter-order:5">D</i><i class="brand-letter" style="--letter-order:6">A</i><i class="brand-letter" style="--letter-order:7">Y</i></b><svg class="hero-heart" aria-hidden="true" viewBox="0 0 100 94" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
                 <path d="M47 84C42 75 4 52 6 27C7 7 35 1 47 35C58 4 91 9 91 32C91 52 60 70 47 84Z" fill="var(--strawberry)"/>
                 <path d="M16 29Q17 22 23 21" stroke="var(--milk)" stroke-width="6"/>
             </svg></span></h1>
@@ -107,12 +108,12 @@
                     </picture>
                 </div>
 
-                <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true">
+                <button class="hero-seal secret-seal" type="button" aria-label="笑臉貼紙，目前微笑，點擊切換表情"><svg viewBox="0 0 120 120" aria-hidden="true">
                     <defs><path id="seal-text" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1 -80 0"/></defs>
                     <circle cx="60" cy="60" r="58" fill="var(--butter)"/>
                     <text fill="currentColor" font-size="12" font-weight="700" letter-spacing="1.4"><textPath href="#seal-text" textLength="249">HANDMADE ✦ FRESH DAILY ✦ </textPath></text>
-                    <path d="M51 47v8m18-8v8M40 63c6 22 33 22 40 0" stroke="currentColor" stroke-linecap="round" stroke-width="4.5" fill="none"/>
-                </svg>
+                    <g stroke="currentColor" stroke-linecap="round" stroke-width="4.5" fill="none"><path class="seal-eyes" d="M51 47v8m18-8v8"/><path class="seal-mouth" d="M40 63c6 22 33 22 40 0"/></g>
+                </svg></button>
                 <svg class="hero-trail" viewBox="0 0 188 105" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4">
                     <path stroke-dasharray="5 8" d="M5 100C73 96 105 8 69 12C24 18 75 110 173 37"/>
                     <path stroke-linejoin="round" d="M154 35L180 30L172 53"/>
@@ -150,10 +151,10 @@
                 </h2>
                 <div class="story-photo" data-reveal>
                     <img src="images/story-teatime.jpg" alt="午後陽光下的草莓鮮奶油蛋糕與一杯熱茶" width="1122" height="1402" loading="lazy" decoding="async">
-                    <svg class="story-flower" aria-hidden="true" viewBox="0 0 100 100" fill="var(--milk)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
-                        <path d="M47 28C37 -6 69 0 61 30C80 3 101 34 72 42C107 44 94 74 69 61C90 90 61 102 55 72C51 108 19 94 36 67C8 90 -5 56 26 53C-4 44 14 14 33 36C20 6 44 5 47 28Z"/>
+                    <button class="story-flower secret-flower" type="button" aria-label="讓品牌故事的小花旋轉"><svg aria-hidden="true" viewBox="0 0 100 100" fill="var(--milk)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+                        <g class="flower-petals"><path d="M47 28C37 -6 69 0 61 30C80 3 101 34 72 42C107 44 94 74 69 61C90 90 61 102 55 72C51 108 19 94 36 67C8 90 -5 56 26 53C-4 44 14 14 33 36C20 6 44 5 47 28Z"/></g>
                         <circle cx="50" cy="50" r="14" fill="var(--butter)"/>
-                    </svg>
+                    </svg></button>
                     <svg class="story-signature" viewBox="0 0 235 77" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
                         <!-- 手寫 Sugar Day -->
                         <path d="M37 16C56 -1 22 0 11 16S46 28 34 45C23 61 -10 49 9 40 M48 31C32 61 54 46 60 29C48 60 66 43 70 37 M84 32C79 19 60 44 68 47Q75 50 86 29C83 42 76 77 64 71S79 48 94 38 M110 29C102 20 86 42 94 46Q101 48 111 28C99 59 119 41 122 26L117 44Q127 21 135 27 M154 15L144 48M145 19C197 -14 188 55 140 48 M194 30C188 19 171 43 179 46Q186 48 195 27C183 61 201 43 207 28C193 62 215 41 221 27C219 43 207 75 197 70C187 65 218 46 231 38"/>
@@ -520,6 +521,34 @@
             </div>
         </section>
 
+        <!-- 品牌生活照片牆，空白素材明確標示照片待補。 -->
+        <section class="section sweet-moments" aria-labelledby="moments-title">
+            <h2 class="brand-heading" id="moments-title"><span lang="en">SWEET MOMENTS</span></h2>
+            <p class="moments-subtitle">日常裡的小小幸福。</p>
+            <div class="moments-board">
+                <figure class="moment moment-tea">
+                    <img src="images/story-teatime.jpg" alt="午後陽光下，草莓奶油蛋糕與一杯熱茶的下午茶時光" width="1122" height="1402" loading="lazy" decoding="async">
+                    <figcaption><small lang="en">AFTERNOON TEA</small><p>午後，留一點時間給自己。</p></figcaption>
+                </figure>
+                <figure class="moment moment-making">
+                    <div class="moment-placeholder" role="img" aria-label="甜點製作過程照片待補"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13h10l4-6h10l4 6h10v28H5Z"/><circle cx="24" cy="26" r="9"/><path d="M35 18h3"/></svg><strong>甜點製作過程</strong><small>照片待補</small></div>
+                    <figcaption><small lang="en">IN THE KITCHEN</small><p>把用心，揉進日常。</p></figcaption>
+                </figure>
+                <figure class="moment moment-fruit">
+                    <div class="moment-placeholder" role="img" aria-label="新鮮水果與食材照片待補"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13h10l4-6h10l4 6h10v28H5Z"/><circle cx="24" cy="26" r="9"/><path d="M35 18h3"/></svg><strong>新鮮水果與食材</strong><small>照片待補</small></div>
+                    <figcaption><small lang="en">FRESH & SEASONAL</small><p>收集季節的顏色。</p></figcaption>
+                </figure>
+                <figure class="moment moment-space">
+                    <div class="moment-placeholder" role="img" aria-label="店內環境照片待補"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13h10l4-6h10l4 6h10v28H5Z"/><circle cx="24" cy="26" r="9"/><path d="M35 18h3"/></svg><strong>店內環境</strong><small>照片待補</small></div>
+                    <figcaption><small lang="en">OUR LITTLE PLACE</small><p>留一個慢下來的角落。</p></figcaption>
+                </figure>
+                <figure class="moment moment-gift">
+                    <div class="moment-placeholder" role="img" aria-label="包裝與禮盒照片待補"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13h10l4-6h10l4 6h10v28H5Z"/><circle cx="24" cy="26" r="9"/><path d="M35 18h3"/></svg><strong>包裝與禮盒</strong><small>照片待補</small></div>
+                    <figcaption><small lang="en">A LITTLE GIFT</small><p>把一點甜，送給你。</p></figcaption>
+                </figure>
+            </div>
+        </section>
+
         <!-- 店鋪資訊 -->
         <section class="section store" id="info" aria-labelledby="store-title">
             <svg class="store-wave" aria-hidden="true" viewBox="0 0 1440 72" preserveAspectRatio="none">
@@ -677,7 +706,7 @@
         <div class="footer-content">
             <div class="footer-brand" data-reveal>
                 <p lang="en">SUGAR DAY</p>
-                <p>拾糖日和<span>一點甜，一點日常。</span></p>
+                <p>拾糖日和<span>一點甜，一點日常。</span><button class="footer-heart" type="button" aria-label="收下一句暖心小語"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C9 22 1 15 3 9C5 2 13 4 16 11C19 2 28 2 29 9C30 15 23 23 16 28Z"/></svg></button></p>
             </div>
             <a class="back-to-top" href="#top" aria-label="返回頂端" title="返回頂端">
                 <svg viewBox="0 0 72 92" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -776,5 +805,7 @@
     ],
     "temporaryClosures": []
 }</script>
+    <div class="sweet-effect-layer" aria-hidden="true"></div>
+    <p class="secret-message" role="status" aria-live="polite" aria-atomic="true"></p>
 </body>
 </html>

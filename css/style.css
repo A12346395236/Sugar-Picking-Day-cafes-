@@ -2561,3 +2561,124 @@ html:has(.event-dialog[open].reserve-gutter) { scrollbar-gutter: stable; }
     .store .is-playing .shop-window { fill: var(--butter); }
     .store .is-playing .shop-welcome, .store .is-playing .shop-hearts path { opacity: 1; }
 }
+
+/* 第七階段，生活照片牆與彩蛋。 */
+.sweet-moments {
+    --paper: var(--sky); position: relative; max-width: none; padding-inline: 0; padding-block: var(--section-gap);
+    background: var(--sky); clip-path: inset(-2px -100vmax);
+}
+.sweet-moments .brand-heading span { justify-content: center; font-size: clamp(1.45rem,3.8vw,2.75rem); line-height: 1.2; letter-spacing: .08em; }
+.sweet-moments .brand-heading span::before { width: clamp(1rem,3vw,2.25rem); }
+.sweet-moments .moments-subtitle { margin-top: .75rem; letter-spacing: .16em; }
+.moments-board {
+    display: grid; grid-template-columns: repeat(12,minmax(0,1fr));
+    align-items: start; gap: 2rem 1.5rem; width: min(92%,61rem); margin: 3.5rem auto 1rem;
+}
+.moment {
+    position: relative; margin: 0; padding: .8rem .8rem 1.2rem; background: var(--milk);
+    box-shadow: 0 5px 14px rgb(72 67 66 / 10%); rotate: var(--photo-angle, -3deg);
+}
+.moment::before {
+    content: ""; position: absolute; z-index: 1; left: 32%; top: -.7rem;
+    width: 35%; height: 1.5rem; rotate: -7deg;
+    background: rgb(248 200 207 / 80%);
+    clip-path: polygon(3% 0, 100% 5%, 97% 96%, 0 100%, 3% 70%, 0 40%);
+}
+.moment:nth-child(even)::before { background: rgb(255 241 190 / 85%); rotate: 9deg; }
+.moment-tea { grid-column: 1 / 7; grid-row: 1 / 3; --photo-angle: -3deg; margin-top: 1rem; }
+.moment-making { grid-column: 8 / 13; grid-row: 1; --photo-angle: 4deg; }
+.moment-fruit { grid-column: 8 / 12; grid-row: 2; --photo-angle: -2deg; margin-left: -.5rem; }
+.moment-space { grid-column: 2 / 6; grid-row: 3; --photo-angle: 3deg; margin-top: -.5rem; }
+.moment-gift { grid-column: 7 / 12; grid-row: 3; --photo-angle: -4deg; margin-top: 1rem; }
+.moment img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+.moment-placeholder {
+    display: grid; place-content: center; justify-items: center; gap: .5rem;
+    aspect-ratio: 4/3; padding: 1rem; border: 1px dashed rgb(72 67 66 / 25%);
+    background: var(--sky); color: var(--cocoa); text-align: center;
+}
+.moment-fruit .moment-placeholder { background: var(--butter); }
+.moment-space .moment-placeholder { background: rgb(248 200 207 / 45%); }
+.moment-gift .moment-placeholder { background: rgb(255 241 190 / 70%); }
+.moment-placeholder svg { width: 2.4rem; height: 2.4rem; opacity: .55; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.moment-placeholder strong { font-size: clamp(.8rem,1.5vw,1rem); font-weight: 500; }
+.moment-placeholder small { font-size: .75rem; letter-spacing: .1em; }
+.moment figcaption { padding-top: .9rem; text-align: left; }
+.moment figcaption small { display: block; font-size: .65rem; letter-spacing: .16em; }
+.moment figcaption p {
+    font-family: "Kaiti TC","DFKai-SB","標楷體",cursive;
+    font-size: clamp(1rem,2vw,1.25rem); margin-top: .25rem; line-height: 1.5;
+}
+.hero .hero-logo {
+    border: 0; padding: 0; background: transparent; color: inherit;
+    font-family: inherit; line-height: inherit; text-align: inherit; cursor: pointer; border-radius: .4rem;
+}
+.hero .hero-seal.secret-seal {
+    position: absolute; display: block; padding: 0; border: 0;
+    background: transparent; color: inherit; cursor: pointer; border-radius: 50%; touch-action: manipulation;
+}
+.hero .secret-seal { animation: none; }
+.secret-seal svg { pointer-events: none; display: block; width: 100%; height: auto; }
+.secret-seal::before { content: ""; position: absolute; inset: -.3rem; border-radius: 50%; }
+.story-photo .story-flower.secret-flower {
+    position: absolute; padding: 0; border: 0; background: transparent;
+    color: inherit; cursor: pointer; border-radius: 50%; touch-action: manipulation;
+}
+.story-photo .secret-flower svg { display: block; position: static; width: 100%; height: auto; }
+.secret-flower .flower-petals { transform-origin: 50px 50px; }
+.secret-flower.is-turning svg { filter: drop-shadow(0 0 4px var(--butter)); }
+.hero h1 .brand-word { display: inline-block; font: inherit; letter-spacing: inherit; white-space: nowrap; }
+.hero h1 .brand-letter { display: inline-block; font: inherit; font-style: normal; letter-spacing: inherit; }
+.footer-brand p:last-child { flex-wrap: wrap; }
+.footer-heart {
+    display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px;
+    margin-left: .4rem; padding: .5rem; border: 0; border-radius: 50%;
+    background: transparent; color: var(--cocoa); cursor: pointer;
+}
+.footer-heart svg { display: block; width: 24px; height: 24px; fill: var(--milk); stroke: currentColor; stroke-width: 2; }
+.footer-heart:hover svg, .footer-heart:focus-visible svg { fill: var(--strawberry); }
+.footer-heart:active { background: var(--milk); }
+.sweet-effect-layer {
+    position: fixed; z-index: 30; inset: 0; pointer-events: none; overflow: hidden; contain: strict;
+}
+.sweet-particle {
+    display: block; position: absolute; pointer-events: none; user-select: none;
+    font-family: sans-serif; line-height: 1; color: var(--klein);
+}
+.sweet-particle:nth-child(even) { color: var(--strawberry); }
+.secret-message {
+    position: fixed; z-index: 31; left: 50%; bottom: max(1.5rem,env(safe-area-inset-bottom));
+    translate: -50% 0; width: max-content; max-width: calc(100vw - 5.5rem);
+    padding: .85rem 1.25rem; border: 1px solid rgb(72 67 66 / 15%);
+    border-radius: var(--radius-panel); background: var(--milk); color: var(--cocoa);
+    box-shadow: var(--shadow-soft); font-size: var(--text-small); pointer-events: none;
+}
+.secret-message:empty { display: none; }
+@media (max-width: 42rem) {
+    .moments-board { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 1.25rem; width: 88%; margin-top: 2.5rem; }
+    .moment { grid-column: auto; grid-row: auto; margin: 0; padding: .6rem .6rem 1rem; }
+    .moment-tea { grid-column: 1 / -1; width: 85%; justify-self: center; }
+    .moment-tea img { aspect-ratio: 4/3; object-position: 50% 65%; }
+    .moment-placeholder { padding: .5rem; }
+    .moment figcaption small { font-size: .6rem; letter-spacing: .08em; }
+}
+@media (max-width: 29rem) {
+    .moments-board { grid-template-columns: minmax(0,1fr); width: 84%; gap: 2.25rem; }
+    .moment { width: 90%; justify-self: start; }
+    .moment:nth-child(even) { justify-self: end; }
+    .moment-tea { width: 100%; }
+    .moment-placeholder strong { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero .secret-seal svg { animation: hero-float 4s ease-in-out infinite alternate; }
+    .secret-flower.is-turning .flower-petals { animation: secret-petal-turn 1100ms ease-in-out; }
+    .hero h1 .brand-word { transform: translate(var(--pull-x,0px),var(--pull-y,0px)); transition: transform 160ms ease-out; }
+    .hero h1.is-waving .brand-letter { animation: secret-letter-wave 600ms ease-in-out calc(var(--letter-order) * 45ms); }
+    .sweet-particle { animation: secret-trail 1250ms ease-out forwards; }
+    .sweet-particle.is-candy { animation: secret-candy 2700ms cubic-bezier(.25,.1,.5,1) forwards; }
+    .secret-message:not(:empty) { animation: secret-note-in 200ms ease-out; }
+}
+@keyframes secret-petal-turn { to { transform: rotate(360deg); } }
+@keyframes secret-letter-wave { 45% { transform: translateY(-.035em) rotate(-1.5deg); } }
+@keyframes secret-trail { to { opacity: 0; transform: translate(var(--drift,8px),-26px) scale(.1) rotate(25deg); } }
+@keyframes secret-candy { to { opacity: 0; transform: translate(var(--drift,10px),110vh) rotate(var(--spin,160deg)) scale(.65); } }
+@keyframes secret-note-in { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
