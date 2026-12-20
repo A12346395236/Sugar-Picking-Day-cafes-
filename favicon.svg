@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" role="img" aria-label="拾糖日和" stroke="#484342" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="#FFFEFA">
+                    <path d="M5 23 33 12Q44 13 47 21L46 39Q27 47 5 39Z"/>
+                    <path d="M5 29Q27 35 46 28V34Q26 40 5 34Z" fill="#FFF1BE"/>
+                    <path d="M5 23Q6 17 12 19Q14 14 20 16Q22 11 27 13C34 7 47 14 47 21Q43 27 38 23Q34 28 29 25Q25 30 20 26Q15 29 12 25Q7 27 5 23Z"/>
+                    <path d="M25 15C21 7 29 3 33 7C39 4 43 12 36 17Q30 21 25 15Z" fill="#F8C8CF"/>
+                    <path d="m29 3 4 4 5-5M33 7l1-5M30 12h.1M35 13h.1" fill="none"/>
+                </svg>

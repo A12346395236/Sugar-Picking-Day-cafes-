@@ -3,11 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>拾糖日和</title>
+    <title>拾糖日和 SUGAR DAY｜手工甜點與日常的一點甜</title>
+    <meta name="description" content="拾糖日和 SUGAR DAY，以季節水果、奶油與手工甜點，陪伴日常的小小幸福。探索甜點介紹、限定公告與價目表，找到店鋪地址及交通資訊。">
+    <meta name="theme-color" content="#D4F9FF">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:site_name" content="拾糖日和 SUGAR DAY">
+    <meta property="og:title" content="拾糖日和 SUGAR DAY｜一點甜，一點日常。">
+    <meta property="og:description" content="拾糖日和 SUGAR DAY，以季節水果、奶油與手工甜點，陪伴日常的小小幸福。探索甜點介紹、限定公告與價目表，找到店鋪地址及交通資訊。">
+    <!-- 正式上線後將 og:image 改為實際網域的絕對網址，並補入 canonical 與 og:url。 -->
+    <meta property="og:image" content="images/story-teatime.jpg">
+    <meta property="og:image:width" content="1122">
+    <meta property="og:image:height" content="1402">
+    <meta property="og:image:alt" content="午後陽光下的草莓奶油蛋糕與熱茶">
     <link rel="stylesheet" href="css/style.css">
     <script defer src="interactions.js"></script>
     <script defer src="store.js"></script>
     <script defer src="moments.js"></script>
+    <script defer src="quality.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#content">跳至主要內容</a>
@@ -98,7 +112,7 @@
                 <div class="pastry pastry-center">
                     <picture>
                         <source media="(max-width: 699px)" srcset="images/mobile_center.png" width="281" height="281">
-                        <img src="images/desktop_center.png" width="583" height="583" loading="eager" fetchpriority="high" alt="覆盆子夾心奶油甜點">
+                        <img src="images/desktop_center.png" width="583" height="583" loading="eager" fetchpriority="high" alt="莓果與奶油夾心甜點">
                     </picture>
                 </div>
                 <div class="pastry pastry-right">
@@ -132,6 +146,7 @@
                     <a class="button explore-link" href="#menu">探索今日甜點 <span aria-hidden="true">↗</span></a>
                     <a class="button visit-link" href="#info">前往店鋪 <span aria-hidden="true">♡</span></a>
                 </div>
+                <button class="motion-toggle" type="button" aria-pressed="false" hidden>暫停漂浮動畫</button>
             </div>
         </div>
 
@@ -345,7 +360,7 @@
             <article class="menu_item shortcake" data-dessert-id="shortcake" data-reveal>
                 <div class="dessert-visual">
                     <button class="dessert-photo" type="button" aria-label="查看草莓奶油蛋糕" aria-haspopup="dialog" aria-controls="dessert-dialog" disabled>
-                        <img src="images/Strawberry Shortcake.png" alt="草莓奶油蛋糕" width="202" height="164" loading="lazy" decoding="async">
+                        <img data-photo-status="low-resolution" data-photo-note="商品高清照片待補。" src="images/Strawberry Shortcake.png" alt="草莓奶油蛋糕" width="202" height="164" loading="lazy" decoding="async">
                     </button>
                     <span class="dessert-number">01</span>
                     <svg class="dessert-sketch" viewBox="0 0 96 100" aria-hidden="true">
@@ -361,6 +376,7 @@
                     <p class="en" lang="en">Strawberry Shortcake</p>
                     <p class="ingredients">新鮮草莓 × 香緹奶油 × 柔軟戚風</p>
                     <p class="desc">輕盈的戚風蛋糕搭配酸甜草莓，<br>再覆上一層柔滑奶油，<br>是拾糖日和最經典的季節甜點。</p>
+                    <p class="asset-note">商品高清照片待補。</p>
                     <button class="dessert-more" type="button" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
                 </div>
             </article>
@@ -368,7 +384,7 @@
             <article class="menu_item pudding" data-dessert-id="pudding" data-reveal>
                 <div class="dessert-visual">
                     <button class="dessert-photo" type="button" aria-label="查看海鹽焦糖布丁" aria-haspopup="dialog" aria-controls="dessert-dialog" disabled>
-                        <img src="images/Sea Salt Caramel Pudding.png" alt="海鹽焦糖布丁" width="202" height="164" loading="lazy" decoding="async">
+                        <img data-photo-status="low-resolution" data-photo-note="原圖 202×164px，高解析度商品照片待補。" src="images/Sea Salt Caramel Pudding.png" alt="海鹽焦糖布丁" width="202" height="164" loading="lazy" decoding="async">
                     </button>
                     <span class="dessert-number">02</span>
                     <svg class="dessert-sketch" viewBox="0 0 100 96" aria-hidden="true">
@@ -383,6 +399,7 @@
                     <p class="en" lang="en">Sea Salt Caramel Pudding</p>
                     <p class="ingredients">焦糖 × 牛奶 × 海鹽</p>
                     <p class="desc">微苦焦糖與濃郁牛奶交織，<br>最後以一點海鹽收尾，<br>甜而不膩。</p>
+                    <p class="asset-note">原圖 202×164px，高解析度商品照片待補。</p>
                     <button class="dessert-more" type="button" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
                 </div>
             </article>
@@ -390,7 +407,7 @@
             <article class="menu_item tart" data-dessert-id="tart" data-reveal>
                 <div class="dessert-visual">
                     <button class="dessert-photo" type="button" aria-label="查看檸檬奶霜塔" aria-haspopup="dialog" aria-controls="dessert-dialog" disabled>
-                        <img src="images/Lemon Cream Tart.png" alt="檸檬奶霜塔" width="202" height="164" loading="lazy" decoding="async">
+                        <img data-photo-status="replacement" data-photo-note="照片待替換，目前為檸檬蛋糕參考圖；檸檬奶霜塔照片待補。" src="images/Lemon Cream Tart.png" alt="檸檬蛋糕參考圖，檸檬奶霜塔照片待替換" width="202" height="164" loading="lazy" decoding="async">
                     </button>
                     <span class="dessert-number">03</span>
                     <svg class="dessert-sketch" viewBox="0 0 100 96" aria-hidden="true">
@@ -406,6 +423,7 @@
                     <p class="en" lang="en">Lemon Cream Tart</p>
                     <p class="ingredients">檸檬 × 奶油 × 杏仁塔皮</p>
                     <p class="desc">酥脆塔皮裡藏著清爽檸檬餡，<br>搭配柔軟奶霜，<br>酸甜之間帶著淡淡的奶香。</p>
+                    <p class="asset-note is-replacement">照片待替換，目前為檸檬蛋糕參考圖；檸檬奶霜塔照片待補。</p>
                     <button class="dessert-more" type="button" aria-haspopup="dialog" aria-controls="dessert-dialog" hidden>查看甜點 <span aria-hidden="true">↗</span></button>
                 </div>
             </article>
@@ -684,7 +702,7 @@
                     <span class="status-detail">11:00－20:00，週一公休。</span>
                 </p>
             </div>
-            <div class="store-visit" aria-labelledby="store-visit-title">
+            <div class="store-visit" role="region" aria-labelledby="store-visit-title">
                 <div class="store-visit-head">
                     <div>
                         <h3 id="store-visit-title">找到日常裡的一點甜</h3>

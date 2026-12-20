@@ -2682,3 +2682,25 @@ html:has(.event-dialog[open].reserve-gutter) { scrollbar-gutter: stable; }
 @keyframes secret-trail { to { opacity: 0; transform: translate(var(--drift,8px),-26px) scale(.1) rotate(25deg); } }
 @keyframes secret-candy { to { opacity: 0; transform: translate(var(--drift,10px),110vh) rotate(var(--spin,160deg)) scale(.65); } }
 @keyframes secret-note-in { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
+
+/* 第八階段，素材標示與持續漂浮動畫的操作控制。 */
+.asset-note {
+    display: block; margin: .75rem 0 0; font: 500 .8125rem/1.65 var(--font-sans);
+    color: var(--cocoa); letter-spacing: .025em;
+}
+.asset-note.is-replacement { padding: .5rem .7rem; background: var(--butter); border-radius: .5rem; }
+.detail-art .asset-note { width: 84%; margin: 1.5rem auto 0; }
+.saved-product .asset-note { margin-top: .2rem; font-size: .75rem; }
+.pick-message > .asset-note { max-width: 28rem; margin-top: .5rem; }
+.hero .motion-toggle:not([hidden]) {
+    display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem;
+    padding: .4rem .75rem; border: 1px solid rgb(72 67 66 / 30%);
+    border-radius: var(--radius-pill); color: var(--cocoa); background: transparent;
+    font: 600 .8125rem/1.5 var(--font-sans); cursor: pointer;
+}
+.hero .motion-toggle:is(:hover,:focus-visible) { background: var(--milk); }
+.hero .motion-toggle[aria-pressed="true"] { background: var(--butter); }
+@media (prefers-reduced-motion: no-preference) {
+    .hero-float-paused .hero:not(.is-away) .pastry { animation-play-state: running, paused; }
+    .hero-float-paused .hero .secret-seal svg, .hero-float-paused .hero .twinkle { animation-play-state: paused; }
+}

@@ -210,6 +210,14 @@
         };
     });
 
+    function photoNote(photo) {
+        if (!photo.dataset.photoNote) return null;
+        const note = document.createElement('span');
+        note.className = 'asset-note' + (photo.dataset.photoStatus === 'replacement' ? ' is-replacement' : '');
+        note.textContent = photo.dataset.photoNote;
+        return note;
+    }
+
     let opener;
     let position;
     function openDetails(product, button) {
@@ -221,6 +229,10 @@
         const number = product.card.querySelector('.dessert-number').cloneNode(true);
         number.setAttribute('aria-hidden', 'true');
         dialog.querySelector('.detail-frame').replaceChildren(image, number, product.sketch.cloneNode(true));
+        const oldNote = dialog.querySelector('.detail-art > .asset-note');
+        if (oldNote) oldNote.remove();
+        const note = photoNote(product.photo);
+        if (note) dialog.querySelector('.detail-art').append(note);
         dialog.querySelector('#detail-name').textContent = product.name;
         dialog.querySelector('.detail-en').textContent = product.english;
         dialog.querySelector('#detail-description').textContent = product.description;
@@ -308,6 +320,12 @@
             english.lang = 'en';
             english.textContent = product.english;
             title.append(english);
+            if (product.photo.dataset.photoStatus === 'replacement') {
+                const note = document.createElement('small');
+                note.className = 'asset-note';
+                note.textContent = '照片待替換';
+                title.append(note);
+            }
             view.append(image, title);
             view.addEventListener('click', () => openDetails(product, view));
 
@@ -397,12 +415,15 @@
         const image = winner.photo.cloneNode();
         image.loading = 'eager';
         resultPhoto.replaceChildren(image, winner.sketch.cloneNode(true));
+        const note = photoNote(winner.photo);
+
         resultPhoto.hidden = false;
         gift.setAttribute('hidden', '');
         rolling.hidden = true;
         const title = document.createElement('strong');
         title.textContent = winner.name;
         message.replaceChildren('今天的幸福是……', title);
+        if (note) message.append(note);
         draw.querySelector('span').textContent = '再抽一次';
         viewPick.hidden = false;
         picker.classList.remove('is-drawing');
